@@ -1,24 +1,20 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import AppStack from "@/components/layout/AppStack";
+import { useFonts } from "expo-font";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  // let [fontsLoaded] = useFonts({
+  //   AzonixBold: require("@/assets/fonts/Azonix.otf"),
+  //   AzonixMedium: require("@/assets/fonts/Azonix.otf"),
+  //   AzonixLight: require("@/assets/fonts/Azonix.otf"),
+  //   Azonix: require("@/assets/fonts/Azonix.otf"),
+  // });
+  useFonts({
+    GeneralSansBold: require("@/assets/fonts/GeneralSans-Bold.ttf"),
+    GeneralSansSemibold: require("@/assets/fonts/GeneralSans-Semibold.ttf"),
+    GeneralSansMedium: require("@/assets/fonts/GeneralSans-Medium.ttf"),
+    GeneralSansLight: require("@/assets/fonts/GeneralSans-Light.ttf"),
+    GeneralSans: require("@/assets/fonts/GeneralSans-Regular.ttf"),
+  });
 
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+  return <AppStack screens={["index", "whatsapp"]} />;
 }
